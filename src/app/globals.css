@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+/* Modo oscuro: se activa con la clase .dark en <html> (ver ThemeToggle y el script del layout raíz). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Colores del logo (magenta, naranja, amarillo, verde) sobre una base neutra fría,
+  sin tonos crema. Los grises "stone" que usan las páginas se redefinen aquí como
+  neutros, y en modo oscuro se invierten, así cada pantalla cambia sola de tema.
+*/
+@theme {
+  --color-brand: #b0175e;
+  --color-brand-dark: #8a1049;
+  --color-brand-soft: #fbe8f1;
+  --color-sun: #f4b400;
+  --color-sun-soft: #fff5d6;
+  --color-tangerine: #d9561f;
+  --color-lime: #8cc63f;
+  --color-leaf: #2f8a24;
+  --color-leaf-soft: #e5f3de;
+  --color-income: #3f9b2f;
+  --color-expense: #e8632b;
+
+  /* Texto principal (se invierte en oscuro) y fondo nocturno fijo (barra lateral, portada). */
+  --color-ink: #16151a;
+  --color-night: #111014;
+
+  --color-canvas: #f3f4f6;
+  --color-surface: #ffffff;
+
+  --color-stone-50: #f7f8f9;
+  --color-stone-100: #eef0f2;
+  --color-stone-200: #e2e4e8;
+  --color-stone-300: #cfd2d8;
+  --color-stone-400: #9a9ea8;
+  --color-stone-500: #6d717b;
+  --color-stone-600: #555963;
+  --color-stone-700: #3d4048;
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+}
+
+.dark {
+  --color-brand: #e2508f;
+  --color-brand-dark: #f06ea5;
+  --color-brand-soft: rgb(226 80 143 / 0.16);
+  --color-sun-soft: rgb(244 180 0 / 0.14);
+  --color-tangerine: #f07a45;
+  --color-leaf: #5cbf4c;
+  --color-leaf-soft: rgb(92 191 76 / 0.15);
+
+  --color-ink: #ecebef;
+  --color-night: #0a090c;
+  --color-canvas: #0f0e12;
+  --color-surface: #18171c;
+
+  --color-stone-50: #1d1c22;
+  --color-stone-100: #24232a;
+  --color-stone-200: #2e2d35;
+  --color-stone-300: #3b3a43;
+  --color-stone-400: #6e6c78;
+  --color-stone-500: #9593a0;
+  --color-stone-600: #aeacb8;
+  --color-stone-700: #cac8d2;
+
+  --color-red-700: #ff8a8a;
+  --color-green-800: #7fd472;
+  --color-green-900: #a6e39b;
+  --color-amber-50: rgb(244 180 0 / 0.12);
+  --color-amber-700: #f5c542;
+  --color-amber-900: #f8d77a;
+}
+
+@layer base {
+  html { color-scheme: light; }
+  html.dark { color-scheme: dark; }
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  h1, h2 { font-family: var(--font-display); font-optical-sizing: auto; letter-spacing: -0.01em; }
+  ::selection { background: color-mix(in oklab, var(--color-brand) 25%, transparent); }
+}
+
+@utility bg-yalazas {
+  background-image: linear-gradient(120deg, #a3155a 0%, #e8632b 32%, #f4b400 58%, #9ccc3a 82%, #3f9b2f 100%);
+}
+
+@layer components {
+  .card { @apply rounded-2xl border border-stone-200 bg-surface p-5 shadow-[0_1px_2px_rgb(16_15_20/0.04)] dark:shadow-none; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-dark disabled:opacity-50 dark:text-night; }
+  .btn-light { @apply inline-flex items-center justify-center gap-2 rounded-xl border border-stone-300 bg-surface px-4 py-2 text-sm font-medium transition-colors hover:bg-stone-100 disabled:opacity-50; }
+  .btn-leaf { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-leaf px-4 py-2 text-sm font-medium text-white transition hover:brightness-95 disabled:opacity-50 dark:text-night; }
+  .btn-sun { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-sun px-4 py-2 text-sm font-medium text-night transition hover:brightness-95 disabled:opacity-50; }
+  .link { @apply text-sm font-medium text-brand underline-offset-4 hover:underline disabled:opacity-50; }
+  .label { @apply mb-1.5 block text-sm font-medium text-stone-700; }
+  .input { @apply w-full rounded-xl border border-stone-300 bg-surface px-3 py-2 text-sm transition-colors placeholder:text-stone-400 focus:border-brand focus:ring-2 focus:ring-brand/20 focus:outline-none; }
+  .page-title { @apply font-display text-3xl font-medium tracking-tight sm:text-4xl; }
+  .page-sub { @apply mt-1 text-sm text-stone-500; }
+  .section-title { @apply mb-3 font-display text-lg font-medium; }
+  .badge { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap; }
+  .badge-ok { @apply bg-leaf-soft text-green-900; }
+  .badge-low { @apply bg-sun-soft text-amber-900; }
+  .badge-out { @apply bg-brand-soft text-brand-dark; }
+  .badge-neutral { @apply bg-stone-100 text-stone-700; }
+  .data-table { @apply w-full text-left text-sm; }
+  .data-table th { @apply border-b border-stone-200 px-3 py-2 text-xs font-medium whitespace-nowrap text-stone-500; }
+  .data-table td { @apply border-b border-stone-100 px-3 py-2.5 align-top; }
+  .data-table tbody tr { @apply transition-colors hover:bg-stone-50; }
+  .data-table .num { @apply text-right whitespace-nowrap tabular-nums; }
+}
+
+/* Scroll discreto para el menú lateral cuando la ventana es baja. */
+.sidebar-scroll { scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 0.15) transparent; }
